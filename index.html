@@ -8,7 +8,7 @@
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Mesto</title>
-    <script type="module" crossorigin src="./assets/index-ByY0_dXF.js"></script>
+    <script type="module" crossorigin src="./assets/index-Boa0ZrvX.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D2z4Cjqv.css">
   </head>
   <body class="page">
@@ -43,7 +43,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Редактировать профиль</h3>
-          <form class="popup__form" name="edit-profile">
+          <form class="popup__form" name="edit-profile" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -52,7 +52,10 @@
                 class="popup__input popup__input_type_name"
                 placeholder="Имя"
                 required
+                minlength="2"
+                maxlength="40"
               />
+              <span class="popup__error" id="user-name-error"></span>
             </label>
             <label class="popup__label">
               <input
@@ -62,9 +65,12 @@
                 class="popup__input popup__input_type_description"
                 placeholder="Занятие"
                 required
+                minlength="2"
+                maxlength="200"
               />
+              <span class="popup__error" id="user-description-error"></span>
             </label>
-            <button type="submit" class="button popup__button">
+            <button type="submit" class="button popup__button popup__button_disabled" disabled>
               Сохранить
             </button>
           </form>
@@ -76,7 +82,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Новое место</h3>
-          <form class="popup__form" name="new-place">
+          <form class="popup__form" name="new-place" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -85,7 +91,10 @@
                 class="popup__input popup__input_type_card-name"
                 placeholder="Название"
                 required
+                minlength="2"
+                maxlength="30"
               />
+              <span class="popup__error" id="place-name-error"></span>
             </label>
             <label class="popup__label">
               <input
@@ -96,8 +105,9 @@
                 placeholder="Ссылка на картинку"
                 required
               />
+              <span class="popup__error" id="place-link-error"></span>
             </label>
-            <button type="submit" class="button popup__button">
+            <button type="submit" class="button popup__button popup__button_disabled" disabled>
               Создать
             </button>
           </form>
@@ -118,7 +128,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Вы уверены?</h3>
-          <form class="popup__form" name="remove-card">
+          <form class="popup__form" name="remove-card" novalidate>
             <button type="submit" class="button popup__button">Да</button>
           </form>
         </div>
@@ -129,7 +139,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Обновить аватар</h3>
-          <form class="popup__form" name="edit-avatar">
+          <form class="popup__form" name="edit-avatar" novalidate>
             <label class="popup__label">
               <input
                 type="url"
@@ -139,8 +149,9 @@
                 placeholder="Ссылка на изображение"
                 required
               />
+              <span class="popup__error" id="user-avatar-error"></span>
             </label>
-            <button type="submit" class="button popup__button">
+            <button type="submit" class="button popup__button popup__button_disabled" disabled>
               Сохранить
             </button>
           </form>
@@ -149,22 +160,17 @@
 
       <!-- POPUP СТАТИСТИКИ КАРТОЧКИ -->
       <!-- POPUP СТАТИСТИКИ КАРТОЧКИ -->
+     <!-- POPUP СТАТИСТИКИ КАРТОЧКИ -->
+      <!-- POPUP СТАТИСТИКИ КАРТОЧКИ -->
       <div class="popup popup_type_info">
         <div class="popup__content popup__content_content_info">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Информация о карточке</h3>
-          <dl class="popup__info">
-            <!-- Здесь будут строки: Описание, Дата создания, Владелец, Количество лайков -->
-          </dl>
-          <div class="popup__info-user-preview">
-            <h4 class="popup__text">Лайкнули:</h4>
-            <ul class="popup__list">
-              <!-- Здесь будут пользователи -->
-            </ul>
-          </div>
+          <dl class="popup__info"></dl>
+          <h4 class="popup__text">Лайкнули:</h4>
+          <ul class="popup__list"></ul>
         </div>
       </div>
-
 
     <!-- ШАБЛОН КАРТОЧКИ -->
     <template id="card-template">
@@ -192,7 +198,7 @@
       </div>
     </template>
 
-    <!-- ШАБЛОН ДЛЯ ПОЛЬЗОВАТЕЛЯ (ТОЛЬКО ИМЯ, БЕЗ АВАТАРКИ) -->
+    <!-- ШАБЛОН ДЛЯ ПОЛЬЗОВАТЕЛЯ -->
     <template id="popup-info-user-preview-template">
       <li class="popup__list-item popup__list-item_type_badge">
         <span class="popup__info-user-preview-name"></span>
